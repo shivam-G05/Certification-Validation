@@ -2,6 +2,8 @@
 
 A full-stack decentralized application (dApp) for issuing, verifying, and revoking academic certificates using Ethereum blockchain and IPFS.
 
+For a technical walkthrough of the architecture, flows and every file, see [PROJECT_GUIDE.md](PROJECT_GUIDE.md).
+
 <img width="1864" height="858" alt="Screenshot 2026-01-31 103543" src="https://github.com/user-attachments/assets/6ec1747b-f5ec-45f0-89b9-9b90f3e19b48" />
 
 
@@ -44,8 +46,7 @@ Anyone in the world can verify a certificate's authenticity in seconds without c
 - **👥 Role-Based Access Control** — Only the contract owner can authorize issuers; only authorized issuers can issue certificates
 - **📦 IPFS Storage** — Certificate files are stored on IPFS via Pinata for decentralized, permanent storage
 - **🦊 MetaMask Integration** — Wallet connection, authorization checks, and balance monitoring
-- **📱 Responsive Design** — Fully responsive dark-themed UI with hamburger menu on mobile
-- **🎨 Animated UI** — Smooth animations powered by GSAP
+- **📱 Responsive Design** — Simple light UI with a menu button on mobile
 - **🔔 Custom Alert System** — Real-time toast notifications for all user actions and errors
 - **🔗 Etherscan Integration** — View transactions and contract directly on Etherscan
 
@@ -59,7 +60,6 @@ Anyone in the world can verify a certificate's authenticity in seconds without c
 | **Solidity 0.8.19** | Smart contract language |
 | **Hardhat** | Ethereum development environment |
 | **Ethers.js v6** | Blockchain interaction library |
-| **OpenZeppelin** | Smart contract security standards |
 
 ### Backend
 | Technology | Purpose |
@@ -77,8 +77,7 @@ Anyone in the world can verify a certificate's authenticity in seconds without c
 | **React 18** | UI library |
 | **React Router v6** | Client-side routing |
 | **Axios** | HTTP requests to backend |
-| **GSAP** | Animations |
-| **CSS3** | Styling with glassmorphism effects |
+| **CSS3** | Plain, hand-written styling (Manrope + JetBrains Mono fonts) |
 
 ### Infrastructure
 | Technology | Purpose |
@@ -93,10 +92,10 @@ Anyone in the world can verify a certificate's authenticity in seconds without c
 ## 📁 Project Structure
 
 ```
-certificate-validation/
+Certification-Validation/
 │
 ├── contracts/
-│   └── CertificateVerification.sol       # Solidity smart contract
+│   └── CertificateValidation.sol       # Solidity smart contract
 │
 ├── scripts/
 │   └── deploy.js                          # Hardhat deployment script
@@ -121,25 +120,16 @@ certificate-validation/
 │   │   │   ├── AuthorizationBanner.jsx    # Auth status banner
 │   │   │   ├── Dashboard.jsx              # Project dashboard & info
 │   │   │   └── Footer.jsx                 # Footer component
-│   │   ├── styles/
-│   │   │   ├── App.css                    # Global styles & background
-│   │   │   ├── Navbar.css                 # Navbar & modal styles
-│   │   │   ├── Hero.css                   # Hero section styles
-│   │   │   ├── IssueCertificate.css       # Issue form & alert styles
-│   │   │   ├── VerifyCertificate.css      # Verify section styles
-│   │   │   ├── AuthorizationBanner.css    # Banner styles
-│   │   │   ├── Dashboard.css             # Dashboard styles
-│   │   │   └── Footer.css                # Footer styles
 │   │   ├── utils/
 │   │   │   └── api.js                     # API utility & blockchain helpers
-│   │   ├── App.jsx                        # Main app component & routes
-│   │   ├── App.css                        # App-level styles
+│   │   ├── App.js                         # Main app component & routes
+│   │   ├── styles.css                     # All styling (fonts, colors, layout)
 │   │   └── index.js                       # React entry point
 │   ├── package.json
 │   └── .env                               # Frontend environment variables
 │
 ├── test/
-│   └── CertificateVerification.test.js    # Smart contract tests
+│   └── Lock.js                            # Hardhat sample test (replace with real contract tests)
 │
 ├── hardhat.config.js                      # Hardhat configuration
 ├── package.json                           # Root package.json
@@ -166,8 +156,8 @@ Make sure you have the following installed:
 ### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/certificate-validation.git
-cd certificate-validation
+git clone https://github.com/shivam-G05/Certification-Validation.git
+cd Certification-Validation
 ```
 
 ### Step 2: Install Root Dependencies
@@ -231,6 +221,8 @@ PORT=5000
 ```env
 REACT_APP_SEPOLIA_RPC_URL=https://eth-sepolia.g.alchemy.com/v2/YOUR_ALCHEMY_API_KEY
 ```
+
+This is optional: if it is not set, the app falls back to a public Sepolia RPC. Never commit a real key.
 
 ### Step 5: Get Sepolia Test ETH
 
@@ -481,7 +473,7 @@ POST /revoke-certificate/0x7a3f8c...
 
 > Add your deployed frontend URL here after deploying
 
-- **Frontend:** https://certification-validation-frontend.onrender.com/
+- **Frontend:** https://certification-validation-frontend-n2it.onrender.com/
 - **Contract:** [Etherscan](https://sepolia.etherscan.io/address/0x8760AF3b2B409458b2BC2b7d1a4128C980f11a11)
 
 ---
@@ -552,7 +544,6 @@ Thumbs.db
 - [Ethers.js v6 Documentation](https://docs.ethers.org/)
 - [Pinata Documentation](https://docs.pinata.cloud/)
 - [React Documentation](https://react.dev/)
-- [GSAP Documentation](https://greensock.com/gsap/)
 
 ---
 
