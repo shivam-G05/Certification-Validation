@@ -1,88 +1,36 @@
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import gsap from 'gsap';
-import '../styles/Hero.css';
 
-const Hero = () => {
-  const heroRef = useRef(null);
-  const titleRef = useRef(null);
-  const subtitleRef = useRef(null);
-  const ctaRef = useRef(null);
+const Hero = () => (
+  <section className="hero">
+    <h1>
+      Certificates you can<br />
+      <em>verify without trusting anyone.</em>
+    </h1>
+    <p>
+      Authorized issuers store a certificate file on IPFS and record its details on the Ethereum
+      blockchain. Anyone can check it with a Certificate ID.
+    </p>
+    <div className="actions">
+      <Link to="/issue" className="btn">Issue a certificate</Link>
+      <Link to="/verify" className="btn btn-ghost">Verify a certificate</Link>
+    </div>
 
-  useEffect(() => {
-    const tl = gsap.timeline();
-    
-    tl.from(titleRef.current, {
-      y: 100,
-      opacity: 0,
-      duration: 1,
-      ease: 'power4.out'
-    })
-    .from(subtitleRef.current, {
-      y: 50,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'power3.out'
-    }, '-=0.5')
-    .from(ctaRef.current.children, {
-      y: 30,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.2,
-      ease: 'back.out(1.7)'
-    }, '-=0.4');
-  }, []);
-
-  return (
-    <section ref={heroRef} className="hero">
-      <div className="hero-content">
-        <h1 ref={titleRef} className="hero-title">
-          Blockchain-Powered
-          <br />
-          <span className="gradient-text">Certificate Verification</span>
-        </h1>
-        
-        <p ref={subtitleRef} className="hero-subtitle">
-          Issue, verify, and manage certificates on the Ethereum blockchain.
-          Immutable, transparent, and trustless certification.
-        </p>
-
-        <div ref={ctaRef} className="hero-cta">
-          <Link to="/issue" className="cta-btn primary">
-            Issue Certificate
-          </Link>
-          <Link to="/verify" className="cta-btn secondary">
-            Verify Certificate
-          </Link>
-        </div>
-
-        <div className="hero-stats">
-          <div className="stat-item">
-            <div className="stat-number">100%</div>
-            <div className="stat-label">Tamper-Proof</div>
-          </div>
-          <div className="stat-item">
-            <div className="stat-number">∞</div>
-            <div className="stat-label">Forever Valid</div>
-          </div>
-          <div className="stat-item">
-            <div className="stat-number">⚡</div>
-            <div className="stat-label">Instant Verify</div>
-          </div>
-        </div>
+    <div className="facts">
+      <div className="fact">
+        <h3>Tamper-proof</h3>
+        <p>Records on the blockchain cannot be edited or quietly removed.</p>
       </div>
-
-      <div className="hero-visual">
-        <div className="blockchain-animation">
-          {[...Array(5)].map((_, i) => (
-            <div key={i} className="block" style={{ animationDelay: `${i * 0.2}s` }}>
-              <div className="block-inner"></div>
-            </div>
-          ))}
-        </div>
+      <div className="fact">
+        <h3>Issuer controlled</h3>
+        <p>Only addresses approved by the contract owner can issue certificates.</p>
       </div>
-    </section>
-  );
-};
+      <div className="fact">
+        <h3>Open to verify</h3>
+        <p>No account or wallet needed. Paste an ID and get the result.</p>
+      </div>
+    </div>
+  </section>
+);
 
 export default Hero;

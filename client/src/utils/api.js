@@ -4,11 +4,10 @@ import contractData from '../contractData.json';
 
 const API_URL = 'https://certification-validation-backend-60s3.onrender.com';
 
-// Use a public RPC or environment variable
-
-
-
-const SEPOLIA_RPC_URL = `https://eth-sepolia.g.alchemy.com/v2/2XvtkoUxDW0M01efSkWmF`
+// Set REACT_APP_SEPOLIA_RPC_URL (e.g. your Alchemy URL) in client/.env or your host's env settings.
+// Falls back to a public Sepolia RPC so the app still works without it.
+const SEPOLIA_RPC_URL =
+  process.env.REACT_APP_SEPOLIA_RPC_URL || 'https://ethereum-sepolia-rpc.publicnode.com';
 
 export const uploadCertificate = async (file, studentName) => {
   const formData = new FormData();
@@ -44,18 +43,11 @@ export const revokeCertificate = async (certId) => {
 // Check if address is authorized issuer
 export const checkAuthorization = async (address) => {
   try {
-    console.log('Checking authorization for:', address);
-    console.log('Contract address:', contractData.address);
-    console.log('RPC URL:', SEPOLIA_RPC_URL);
-    
     const provider = new ethers.JsonRpcProvider(SEPOLIA_RPC_URL);
     const contract = new ethers.Contract(contractData.address, contractData.abi, provider);
     
     const isAuthorized = await contract.authorizedIssuers(address);
     const owner = await contract.owner();
-    
-    console.log('Is authorized:', isAuthorized);
-    console.log('Owner:', owner);
     
     return {
       isAuthorized,
@@ -79,8 +71,6 @@ export const getBalance = async (address) => {
 
     const balance = await provider.getBalance(address);
     const balanceInEth = ethers.formatEther(balance);
-
-    console.log(`Balance for ${address}: ${balanceInEth} ETH`);
 
     return balanceInEth;
   } catch (error) {

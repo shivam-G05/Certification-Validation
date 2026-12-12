@@ -1,150 +1,72 @@
-import React, { useEffect, useRef } from 'react';
-import gsap from 'gsap';
+import React, { useState } from 'react';
 import contractData from '../contractData.json';
-import '../styles/Dashboard.css';
 
 const Dashboard = () => {
-  const dashboardRef = useRef(null);
-
-  useEffect(() => {
-    let ctx = gsap.context(() => {
-      gsap.from('.stat-card', {
-        y: 50,
-        opacity: 0,
-        duration: 0.5,
-        
-        ease: 'power3.out',
-        clearProps: 'all'
-      });
-    }, dashboardRef);
-
-    return () => ctx.revert(); // Cleanup on unmount
-  }, []);
+  const [copied, setCopied] = useState(false);
+  const copy = () => {
+    navigator.clipboard.writeText(contractData.address);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1500);
+  };
 
   return (
-    <section ref={dashboardRef} className="dashboard-section">
-      <div className="dashboard-container">
-        <h2 className="section-title">
-          Dashboard
-          <span className="title-decoration"></span>
-        </h2>
+    <section>
+      <h2>Dashboard</h2>
+      <p className="lead">The smart contract behind CertiChain and how a certificate moves through the system.</p>
 
-        <div className="stats-grid">
-          <div className="stat-card">
-            <div className="stat-icon">📜</div>
-            <div className="stat-content">
-              <h3 className="stat-title">Smart Contract</h3>
-              <p className="stat-description">Deployed on Sepolia</p>
-              <a 
-                href={`https://sepolia.etherscan.io/address/${contractData.address}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="stat-link"
-              >
+      <div className="card">
+        <h3>Smart contract</h3>
+        <dl className="rows" style={{ padding: 0 }}>
+          <div className="row"><dt>Address</dt>
+            <dd>
+              <code>{contractData.address}</code>{' '}
+              <button className="btn btn-ghost btn-small" onClick={copy}>{copied ? 'Copied' : 'Copy'}</button>
+            </dd>
+          </div>
+          <div className="row"><dt>Network</dt><dd>Ethereum Sepolia testnet (chain ID 11155111)</dd></div>
+          <div className="row">
+            <dt>Explorer</dt>
+            <dd>
+              <a href={`https://sepolia.etherscan.io/address/${contractData.address}`} target="_blank" rel="noopener noreferrer">
                 View on Etherscan
               </a>
-            </div>
+            </dd>
           </div>
+        </dl>
+      </div>
 
-          <div className="stat-card">
-            <div className="stat-icon">🔒</div>
-            <div className="stat-content">
-              <h3 className="stat-title">Security</h3>
-              <p className="stat-description">Immutable & Tamper-Proof</p>
-              <div className="stat-badge">
-                <span className="badge-dot"></span>
-                Active
-              </div>
+      <div className="card">
+        <h3>How it works</h3>
+        <ol className="steps">
+          <li>
+            <div>
+              <strong>Upload</strong>
+              <p>The certificate file (PDF or image) is pinned to IPFS, which returns a content hash.</p>
             </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">⚡</div>
-            <div className="stat-content">
-              <h3 className="stat-title">Network</h3>
-              <p className="stat-description">Ethereum Sepolia Testnet</p>
-              <div className="stat-badge">
-                <span className="badge-dot green"></span>
-                Online
-              </div>
+          </li>
+          <li>
+            <div>
+              <strong>Record</strong>
+              <p>The name, course, IPFS hash, date and issuer are written to the smart contract, which returns a Certificate ID.</p>
             </div>
-          </div>
-
-          <div className="stat-card">
-            <div className="stat-icon">📊</div>
-            <div className="stat-content">
-              <h3 className="stat-title">Features</h3>
-              <ul className="feature-list">
-                <li>✅ Issue Certificates</li>
-                <li>✅ Verify Authenticity</li>
-                <li>✅ Revoke Certificates</li>
-                <li>✅ IPFS Storage</li>
-              </ul>
+          </li>
+          <li>
+            <div>
+              <strong>Verify</strong>
+              <p>Anyone enters the Certificate ID and reads the record straight from the blockchain.</p>
             </div>
-          </div>
-        </div>
+          </li>
+        </ol>
+      </div>
 
-        <div className="contract-info">
-          <h3 className="info-title">Contract Information</h3>
-          
-          <div className="info-grid">
-            <div className="info-item">
-              <span className="info-label">Contract Address:</span>
-              <code className="info-value">{contractData.address}</code>
-              <button 
-                onClick={() => navigator.clipboard.writeText(contractData.address)}
-                className="copy-icon"
-                title="Copy to clipboard"
-              >
-                📋
-              </button>
-            </div>
-
-            <div className="info-item">
-              <span className="info-label">Network:</span>
-              <span className="info-value">Sepolia Testnet</span>
-            </div>
-
-            <div className="info-item">
-              <span className="info-label">Chain ID:</span>
-              <span className="info-value">11155111</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="how-it-works">
-          <h3 className="section-subtitle">How It Works</h3>
-          
-          <div className="steps-container">
-            <div className="step">
-              <div className="step-number">1</div>
-              <div className="step-content">
-                <h4>Upload Certificate</h4>
-                <p>Upload your certificate file (PDF/Image) to IPFS decentralized storage</p>
-              </div>
-            </div>
-
-            <div className="step-arrow">→</div>
-
-            <div className="step">
-              <div className="step-number">2</div>
-              <div className="step-content">
-                <h4>Issue on Blockchain</h4>
-                <p>Certificate data is permanently recorded on Ethereum blockchain</p>
-              </div>
-            </div>
-
-            <div className="step-arrow">→</div>
-
-            <div className="step">
-              <div className="step-number">3</div>
-              <div className="step-content">
-                <h4>Verify Anytime</h4>
-                <p>Anyone can verify certificate authenticity using Certificate ID</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="card">
+        <h3>What the contract supports</h3>
+        <ul className="list">
+          <li>Owner adds and removes authorized issuers</li>
+          <li>Authorized issuers issue certificates</li>
+          <li>Anyone verifies a certificate</li>
+          <li>The issuer can revoke a certificate (available through the API)</li>
+        </ul>
       </div>
     </section>
   );
